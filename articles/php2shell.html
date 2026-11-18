@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+     <style>
+        :root {
+            --bg-main: #0a0a0f;
+            --bg-surface: #12121a;
+            --bg-card: #161622;
+            --accent: #00ffcc;
+            --accent-glow: rgba(0, 255, 204, 0.3);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-dark: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        main {
+            max-width: 60rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+            display: grid;
+            gap: 2rem;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--accent);
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            line-height: 1.15;
+        }
+
+        .intro {
+            margin: 0.75rem 0 0;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cards */
+        .research-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 4vw, 2.25rem);
+        }
+
+        .research-card h2 {
+            margin: 0 0 1rem;
+            color: var(--accent);
+            font-size: clamp(1.4rem, 3vw, 1.75rem);
+            line-height: 1.25;
+        }
+
+        .research-card h3 {
+            margin: 2rem 0 0.75rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .research-card p,
+        .research-card li {
+            max-width: 68ch;
+        }
+
+        .research-card p {
+            margin: 0 0 1rem;
+        }
+
+        .research-card ul {
+            margin: 0 0 1rem;
+            padding-left: 1.25rem;
+        }
+
+        .research-card li {
+            margin-bottom: 0.6rem;
+        }
+
+        .research-card li::marker {
+            color: var(--accent);
+        }
+
+        .summary {
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background: var(--bg-card);
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+        }
+    </style>
+
+</head>
+<body>
+    
+
+    <!-- Card 3: PHP2Shell vulnerability -->
+    <article class="research-card">
+
+        <h2>
+            PHP2Shell: Understanding the Latest PHP Vulnerability
+            and Its Exploitation
+        </h2>
+
+        <h3>Introduction</h3>
+
+        <p>
+            Recently, a critical vulnerability known as PHP2Shell has raised
+            security concerns among web developers and system administrators.
+            This vulnerability highlights how weaknesses in PHP's internal
+            session handling and file upload mechanisms can potentially allow
+            attackers to execute arbitrary commands on vulnerable servers.
+        </p>
+
+        <p>
+            This article explores what PHP2Shell is, how the vulnerability works,
+            the methodology used to identify vulnerable systems, its exploitation
+            process, and the potential consequences of a successful attack.
+            It also discusses some preventive measures that organizations can
+            implement to protect their PHP-based applications.
+        </p>
+
+        <h3>What is PHP2Shell?</h3>
+
+        <p>
+            PHP2Shell is a vulnerability associated with a
+            <strong>Use-After-Free (UAF) memory corruption flaw</strong>
+            in PHP's <code>session.upload_progress</code> functionality.
+        </p>
+
+        <p>
+            The vulnerability can potentially allow unauthenticated remote
+            attackers to execute arbitrary commands on a vulnerable server
+            under certain configurations.
+        </p>
+
+        <p>
+            The issue involves PHP's handling of session upload progress data
+            during multipart file uploads. By exploiting the memory corruption
+            flaw, an attacker may be able to manipulate session files and
+            trigger the execution of malicious PHP code.
+        </p>
+
+        <p>
+            A successful exploitation could result in remote command execution,
+            potentially exposing sensitive application files, database
+            credentials, and other confidential information.
+        </p>
+
+        <h3>1. Methodology: Target Identification &amp; Vulnerability Scanning</h3>
+
+        <ul>
+            <li>
+                <strong>Version Discovery:</strong>
+                Use <code>curl -I &lt;target_domain&gt;</code> to fetch HTTP
+                response headers. Look for the <code>X-Powered-By</code>
+                header to identify the PHP version (e.g., PHP 8.3.12).
+            </li>
+
+            <li>
+                <strong>Vulnerability Validation:</strong>
+                Employ a dedicated security scanner (such as the one released
+                by Asset Note on GitHub). The scanner sends a multi-part
+                <code>POST</code> request to test if the server is susceptible
+                to the <code>session.upload_progress</code> exploit.
+            </li>
+
+            <li>
+                <strong>Configuration Assessment:</strong>
+                Confirm the server's SAPI (e.g., Apache mod_php) and verify
+                that <code>session.upload_progress.enabled</code> is set to
+                <code>On</code>.
+            </li>
+        </ul>
+
+        <h3>2. The Exploit Methodology (Chain A)</h3>
+
+        <p>
+            <strong>Concept:</strong>
+            The attack leverages a Use-After-Free memory corruption flaw in the
+            PHP <code>upload_progress</code> feature. Because this feature
+            processes requests before the application logic runs, the exploit
+            occurs pre-authentication.
+        </p>
+
+        <p><strong>Procedure:</strong></p>
+
+        <ol>
+            <li>
+                <strong>Calibration:</strong>
+                Use a proof-of-concept (PoC) script to send non-malicious
+                requests to determine how the PHP worker manages memory.
+            </li>
+
+            <li>
+                <strong>Payload Injection:</strong>
+                Perform a slow multi-part file upload to write malicious PHP
+                code into the server’s session temporary folder.
+            </li>
+
+            <li>
+                <strong>Execution:</strong>
+                Trigger a second request to force PHP to include and execute
+                the session file containing the payload.
+            </li>
+
+            <li>
+                <strong>Retrieval:</strong>
+                The exploit retrieves the output of the executed command.
+            </li>
+        </ol>
+
+        <h3>3. Exploitation Command Template</h3>
+
+        <p>
+            To execute a command (e.g., <code>id</code>) via the PoC script,
+            the procedure follows this syntax:
+        </p>
+
+        <p>
+            <code>
+                python3 chain_a_session_lfi.py --host &lt;target_site&gt;
+                --port 443 --ssl --command &lt;linux_command&gt;
+            </code>
+        </p>
+
+        <h3>4. Post-Exploitation (Data Exfiltration)</h3>
+
+        <ul>
+            <li>
+                <strong>Credential Harvesting:</strong>
+                Read sensitive application files, such as
+                <code>wp-config.php</code>, to extract database connection
+                strings, including the database name, user, and plaintext password.
+            </li>
+
+            <li>
+                <strong>Database Dump:</strong>
+                Use the obtained credentials to query the database and export
+                tables (e.g., customer records) to a temporary file, then
+                download the file via the shell.
+            </li>
+        </ul>
+
+        <h3>5. Prevention and Mitigation Methods</h3>
+
+        <p>
+            Organizations and system administrators can implement several
+            security measures to reduce the risk of PHP2Shell exploitation:
+        </p>
+
+        <ol>
+            <li>
+                <strong>Update PHP:</strong>
+                Keep PHP updated to a vendor-supported version containing the
+                relevant security fixes. Apply security patches as soon as
+                they become available.
+            </li>
+
+            <li>
+                <strong>Disable Upload Progress if Unnecessary:</strong>
+                If the application does not require upload progress tracking,
+                disable <code>session.upload_progress.enabled</code> in the
+                PHP configuration.
+            </li>
+
+            <li>
+                <strong>Review PHP Configuration:</strong>
+                Regularly audit PHP settings, session handling, and server
+                configurations to identify potentially insecure settings.
+            </li>
+
+            <li>
+                <strong>Restrict File Permissions:</strong>
+                Ensure that session temporary directories and sensitive
+                application files have appropriate permissions. Avoid granting
+                unnecessary write or execute permissions.
+            </li>
+
+            <li>
+                <strong>Protect Sensitive Configuration Files:</strong>
+                Restrict access to files such as <code>wp-config.php</code>
+                and other files containing database credentials. Store
+                sensitive credentials securely and avoid exposing them
+                through the web server.
+            </li>
+
+            <li>
+                <strong>Use a Web Application Firewall (WAF):</strong>
+                Configure a WAF to monitor and filter suspicious multipart
+                upload requests and other potentially malicious HTTP traffic.
+            </li>
+
+            <li>
+                <strong>Monitor Server Logs:</strong>
+                Regularly review web server and PHP logs for unusual upload
+                activity, suspicious requests, unexpected command execution,
+                and unauthorized file access.
+            </li>
+        </ol>
+
+        <h3>Conclusion</h3>
+
+        <p>
+            PHP2Shell demonstrates how vulnerabilities in seemingly ordinary
+            PHP functionalities can create serious security risks. A weakness
+            in the session upload progress mechanism can potentially allow
+            attackers to execute arbitrary commands without authentication,
+            leading to sensitive data exposure and server compromise.
+        </p>
+
+        <p>
+            The exploitation process also highlights how a single vulnerability
+            can become an entry point for further attacks, including credential
+            harvesting and database exfiltration.
+        </p>
+
+        <p>
+            Keeping PHP updated, reviewing server configurations, restricting
+            file permissions, and monitoring suspicious activities are
+            essential steps in reducing these risks. Developers and system
+            administrators should prioritize regular security assessments to
+            ensure that their PHP-based applications remain protected against
+            emerging vulnerabilities.
+        </p>
+
+    </article>
+
+
+</body>
+</html>

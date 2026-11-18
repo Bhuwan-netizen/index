@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <title>Article 1</title>
+
+ <style>
+        :root {
+            --bg-main: #0a0a0f;
+            --bg-surface: #12121a;
+            --bg-card: #161622;
+            --accent: #00ffcc;
+            --accent-glow: rgba(0, 255, 204, 0.3);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-dark: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        main {
+            max-width: 60rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+            display: grid;
+            gap: 2rem;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--accent);
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            line-height: 1.15;
+        }
+
+        .intro {
+            margin: 0.75rem 0 0;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cards */
+        .research-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 4vw, 2.25rem);
+        }
+
+        .research-card h2 {
+            margin: 0 0 1rem;
+            color: var(--accent);
+            font-size: clamp(1.4rem, 3vw, 1.75rem);
+            line-height: 1.25;
+        }
+
+        .research-card h3 {
+            margin: 2rem 0 0.75rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .research-card p,
+        .research-card li {
+            max-width: 68ch;
+        }
+
+        .research-card p {
+            margin: 0 0 1rem;
+        }
+
+        .research-card ul {
+            margin: 0 0 1rem;
+            padding-left: 1.25rem;
+        }
+
+        .research-card li {
+            margin-bottom: 0.6rem;
+        }
+
+        .research-card li::marker {
+            color: var(--accent);
+        }
+
+        .summary {
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background: var(--bg-card);
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+        }
+    </style>    
+    
+    
+
+</head>
+<body>
+
+     <!-- Card 1: Port scanner -->
+    <article class="research-card">
+
+        <h2>Advanced Port Scanner: A Beginner Cybersecurity Tool</h2>
+
+        <p>
+            Hello Cyber Geeks. I am a Cybersecurity Enthusiast and a learner.
+            I love learning about Cybersecurity and updating myself with modern
+            cyber tools. Most of you have known about Nmap or used it for port
+            scanning. It is one of the most advanced and handy tools in Cybersecurity.
+        </p>
+
+        <p>
+            While I was a learner, I encountered a lot of confusion while using Nmap.
+            The black screen with white text and numbers on it was really frying
+            my brain. So, for ease, I decided to make the Nmap scan easy and more
+            efficient by developing a simple port scanner tool. This tool I have
+            developed is a cybersecurity tool which helps to exploit the target
+            more efficiently and tells us which attack we should run. It analyzes
+            an Nmap scan and further gives us detailed information about the target,
+            ports and attacks.
+        </p>
+
+        <p class="summary">
+            An AI-assisted vulnerability assessment tool that analyzes Nmap scan
+            results and provides detailed penetration testing recommendations.
+        </p>
+
+        <h3>Features</h3>
+
+        <ul>
+            <li>
+                <strong>Automated Risk Assessment:</strong>
+                Analyzes each open port and assigns risk levels
+                (Low/Medium/High/Critical)
+            </li>
+
+            <li>
+                <strong>Intelligent Attack Recommendations:</strong>
+                Provides specific exploitation techniques with tools and success likelihood
+            </li>
+
+            <li>
+                <strong>CVE Mapping:</strong>
+                Links discovered services to known CVEs
+            </li>
+
+            <li>
+                <strong>Priority-Based Analysis:</strong>
+                Ranks attack vectors by success probability and impact
+            </li>
+
+            <li>
+                <strong>Multiple Output Formats:</strong>
+                Text reports and JSON export
+            </li>
+
+            <li>
+                <strong>Confidence Scoring:</strong>
+                Provides confidence levels for each assessment
+            </li>
+
+            <li>
+                <strong>NSE Script Analysis:</strong>
+                Incorporates Nmap NSE script output into analysis
+            </li>
+        </ul>
+
+    </article>
+
+
+
+
+    
+</body>
+</html>
