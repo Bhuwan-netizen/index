@@ -4,426 +4,561 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Developer Portfolio | Creative Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style1.css">
+    <script>
+        // Animations only when the visitor hasn't asked for reduced motion.
+        // Safety net: if anything fails, everything shows after 5 seconds anyway.
+        (function () {
+            var ok = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (ok) document.documentElement.classList.add("motion");
+            setTimeout(function () { document.documentElement.classList.add("ready"); }, 5000);
+        })();
+    </script>
 </head>
 <body>
 
-    <div class="glow-bg-1"></div>
-    <div class="glow-bg-2"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <nav class="container">
-            <div class="logo-area">
-                <div class="logo">dev<span>.</span>bhuwan</div>
-                <button id="theme-toggle" aria-label="Toggle Theme">
-                    <i class="fas fa-moon" id="theme-icon">MODE</i>
-                </button>
-            </div>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="#hero" class="logo" data-hover-decrypt>dev<span>.</span>bhuwan</a>
 
-            <ul id="nav-menu">
-                <li><a href="#hero" class="active">// home</a></li>
-                <li><a href="#about">// about</a></li>
-                <li><a href="#services">// services</a></li>
-                <li><a href="#experience">// experience</a></li>
-                <li><a href="#projects">// projects</a></li>
-                <li><a href="#research">// research</a></li>
-                <li><a href="#contact">// contact</a></li>
-                <i class="fas fa-times menu-close" onclick="closeMenu()"></i>
+        <nav class="site-nav" aria-label="Main">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+            <ul id="nav-menu" class="nav-list">
+                <li><a href="#about" data-hover-decrypt>About</a></li>
+                <li><a href="#services" data-hover-decrypt>Services</a></li>
+                <li><a href="#experience" data-hover-decrypt>Experience</a></li>
+                <li><a href="#projects" data-hover-decrypt>Projects</a></li>
+                <li><a href="#research" data-hover-decrypt>Research</a></li>
+                <li><a href="#contact" data-hover-decrypt>Contact</a></li>
             </ul>
-            <i class="fas fa-bars menu-open" onclick="openMenu()"></i>
         </nav>
-    </header>
+    </div>
+</header>
 
-    <section id="hero" class="container">
-        <div class="hero-content">
-            <h1>Welcome to my digital <br><span class="glow-text">Architecture.</span></h1>
-            <p class="hero-subtitle">I am an Intermediate Full-Stack Software Developer and Cybersecurity Enthusiast specializing in high-performance web applications, robust design, and clean code. <br> 
-            I turn complex problems into digital architecture with clean code and design.</p>
-            
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
-                <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+<main id="main">
+
+    <!-- HERO -->
+    <section id="hero" class="hero on-navy">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1 class="decrypt decrypt-now">Welcome to my digital <br>Architecture.</h1>
+                <p class="hero-subtitle">I am an Intermediate Full-Stack Software Developer and Cybersecurity Enthusiast specializing in high-performance web applications, robust design, and clean code.</p>
+                <p class="hero-subtitle">I turn complex problems into digital architecture with clean code and design.</p>
+
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-sky">View Projects</a>
+                    <a href="#contact" class="btn btn-outline-light">Let's Talk</a>
+                </div>
             </div>
-        </div>
 
-        <div class="profileimg">
-            <img src="images/photo1.png" alt="Bhuwan profile">
-            <h4 class="hero-tagline">"Not the average developer"</h4>
-        </div>
-    </section>
-
-    <section id="about" class="container">
-        <div class="section-title">
-            <h2>About Me</h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>Hello! I build deep-tech solutions for the modern web. My journey engineering digital products bridges the gap between clean aesthetics and simple backend engineering. Frontend engineering is my specialty while I am still mastering backend by learning new modern technologies.</p>
-                <p>I am currently pursuing a Bachelor's degree in Computer Engineering.</p>
-                <p>I am a learner with a huge interest in Cybersecurity. I specialize in penetration testing and vulnerability assessment using modern cybersecurity tools and virtual environments.</p>
-                
-                <h3 class="skills-heading">Tech Stack</h3>
-                <div class="skills-grid">
-                    <div class="skill-item"><i class="fab fa-react"></i> React.js, HTML5, CSS3</div>
-                    <div class="skill-item"><i class="fab fa-js"></i> JavaScript, Python, C, C++</div>
-                    <div class="skill-item"><i class="fab fa-node-js"></i> Node.js+Express</div>
-                    <div class="skill-item"><i class="fa-solid fa-database"></i> MongoDB, Firebase, Supabase, SQLite, SQL</div>
-                    <div class="skill-item"><i class="fa-solid fa-shield-halved"></i> Cybersecurity & Pen Testing</div>
-                    <div class="skill-item"><i class="fa-solid fa-terminal"></i> Cybersecurity tools & more</div>
+            <div class="hero-art">
+                <!-- access badge hanging from a lanyard -->
+                <div class="badge-rig">
+                    <div class="lanyard" aria-hidden="true"></div>
+                    <div class="clip" aria-hidden="true"></div>
+                    <div class="badge">
+                        <div class="badge-top">
+                            <span class="badge-org">dev.bhuwan</span>
+                            <span class="slot" aria-hidden="true"></span>
+                            <span class="badge-chip" aria-hidden="true"></span>
+                        </div>
+                        <div class="badge-photo">
+                            <img src="images/photo1.png" alt="Bhuwan profile" width="425" height="487">
+                        </div>
+                        <p class="badge-name">Bhuwan</p>
+                        <p class="badge-tag">"Not the average developer"</p>
+                        <div class="barcode" aria-hidden="true"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="container">
-        <div class="section-title">
-            <h2>Services I Offer</h2>
+    <!-- caution tape carrying the tech stack (decorative copy; the real list is in About) -->
+    <div class="tape" aria-hidden="true">
+        <div class="tape-track">
+            <span>React.js, HTML5, CSS3</span>
+            <span>JavaScript, Python, C, C++</span>
+            <span>Node.js+Express</span>
+            <span>MongoDB, Firebase, Supabase, SQLite, SQL</span>
+            <span>Cybersecurity &amp; Pen Testing</span>
+            <span>Cybersecurity tools &amp; more</span>
+            <span>React.js, HTML5, CSS3</span>
+            <span>JavaScript, Python, C, C++</span>
+            <span>Node.js+Express</span>
+            <span>MongoDB, Firebase, Supabase, SQLite, SQL</span>
+            <span>Cybersecurity &amp; Pen Testing</span>
+            <span>Cybersecurity tools &amp; more</span>
         </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon-wrapper">
-                    <i class="fa-solid fa-laptop-code"></i>
-                </div>
-                <h3>Frontend Engineering</h3>
-                <p>Crafting high-performance, pixel-perfect, and fully responsive user interfaces. Transforming intricate designs into clean, modular React.js structures with fluid layouts.</p>
-            </div>
+    </div>
 
-            <div class="service-card">
-                <div class="service-icon-wrapper">
-                    <i class="fa-solid fa-server"></i>
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="wrap">
+            <h2 class="decrypt">About Me</h2>
+            <div class="about-grid">
+                <div class="prose">
+                    <p class="lead">Hello! I build deep-tech solutions for the modern web. My journey engineering digital products bridges the gap between clean aesthetics and simple backend engineering. Frontend engineering is my specialty while I am still mastering backend by learning new modern technologies.</p>
+                    <p>I am currently pursuing a Bachelor's degree in Computer Engineering.</p>
+                    <p>I am a learner with a huge interest in Cybersecurity. I specialize in penetration testing and vulnerability assessment using modern cybersecurity tools and virtual environments.</p>
                 </div>
-                <h3>Full-Stack Web Apps</h3>
-                <p>Building secure web ecosystems utilizing Node.js, Express, and structured database mechanics (SQL/NoSQL) designed around lightweight, efficient digital workflows.</p>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon-wrapper">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3>Penetration Testing</h3>
-                <p>Evaluating web interfaces for security vulnerabilities. Conducting surface assessments, web-app penetration testing, and threat analysis inside isolated environments.</p>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon-wrapper">
-                    <i class="fa-solid fa-cubes"></i>
-                </div>
-                <h3>Freelancing Services</h3>
-                <p>Engineering customized functional software and minimalist logic blocks.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="container">
-        <div class="section-title">
-            <h2>Where I've Worked</h2>
-        </div>
-        <div class="tabs-container">
-            <div class="tab-selectors">
-                <div class="tab-btn active" onclick="switchTab(event, 'exp-1')">Phoenix IT </div>
-                <div class="tab-btn" onclick="switchTab(event, 'exp-3')">Freelance Contract</div>
-            </div>
-            <div class="tab-contents">
-                <div id="exp-1" class="tab-panel active">
-                    <h3> Junior software developer <span class="highlight">@ Phoenix IT Solutions</span></h3>
-                    <p class="duration">February 2025 - January 2026</p>
-                    <ul>
-                        <li>Mainly on-call and part-time job.</li>
-                        <li>Architected core dashboard infrastructure, and assisted senior engineers.</li>
-                        <li>Designed software and did front-end work.</li>
-                        <li>Maintained Client Websites.</li>
-                    </ul>
-                </div>
-                
-                <div id="exp-3" class="tab-panel">
-                    <h3>Independent Engineer<span class="highlight"></span></h3>
-                    <p class="duration">Ongoing</p>
-                    <ul>
-                        <li>Building customized e-commerce microservices for small to medium enterprises.</li>
-                        <li>Assisting local clients with minimalistic software.</li>
+                <div class="stack">
+                    <h3>Tech Stack</h3>
+                    <ul class="stack-list">
+                        <li><span class="ico"><i class="fab fa-react" aria-hidden="true"></i></span> React.js, HTML5, CSS3</li>
+                        <li><span class="ico"><i class="fab fa-js" aria-hidden="true"></i></span> JavaScript, Python, C, C++</li>
+                        <li><span class="ico"><i class="fab fa-node-js" aria-hidden="true"></i></span> Node.js+Express</li>
+                        <li><span class="ico"><i class="fa-solid fa-database" aria-hidden="true"></i></span> MongoDB, Firebase, Supabase, SQLite, SQL</li>
+                        <li><span class="ico"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span> Cybersecurity &amp; Pen Testing</li>
+                        <li><span class="ico"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span> Cybersecurity tools &amp; more</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="container">
-        <div class="section-title">
-            <h2>Selected Creations</h2>
-        </div>
-
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="index2.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
+    <!-- SERVICES -->
+    <section id="services" class="section section--sky">
+        <div class="wrap">
+            <h2 class="decrypt">Services I Offer</h2>
+            <div class="svc-list">
+                <div class="svc">
+                    <span class="ico ico-lg"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                    <h3>Frontend Engineering</h3>
+                    <p>Crafting high-performance, pixel-perfect, and fully responsive user interfaces. Transforming intricate designs into clean, modular React.js structures with fluid layouts.</p>
                 </div>
-                <h3>Employee Ledger App</h3>
-                <p>A Simple web app which tracks down the employee record in an organization. Runs locally using a local database setup.</p>
-                <div class="project-tags">
-                    <span>SQLite Database</span>
-                    <span>JavaScript</span>
-                    <span>Clean Design</span>
+                <div class="svc">
+                    <span class="ico ico-lg"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+                    <h3>Full-Stack Web Apps</h3>
+                    <p>Building secure web ecosystems utilizing Node.js, Express, and structured database mechanics (SQL/NoSQL) designed around lightweight, efficient digital workflows.</p>
                 </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="https://mero-kotha.vercel.app/" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
+                <div class="svc">
+                    <span class="ico ico-lg"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                    <h3>Penetration Testing</h3>
+                    <p>Evaluating web interfaces for security vulnerabilities. Conducting surface assessments, web-app penetration testing, and threat analysis inside isolated environments.</p>
                 </div>
-                <h3>Mero Kotha Web App</h3>
-                <p>My biggest project of all time. A simple web app which helps to find rooms or any empty space for rent where users can add and view listings for free.</p>
-                <div class="project-tags">
-                    <span>MongoDB</span>
-                    <span>React.js</span>
-                    <span>Node.js</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="sidebar.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>Online Student Portal</h3>
-                <p>Academic resource navigation matrix built to simplify workflow access and tracking.</p>
-                <div class="project-tags">
-                    <span>UI Design</span>
-                    <span>Components</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="hospital.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>Hospital Appointment Booking</h3>
-                <p>A simple, reliable management scheduling portal logic mapping secure patient registration logs.</p>
-                <div class="project-tags">
-                    <span>Ecosystem</span>
-                    <span>Forms</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="login.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>NotesSharing Platform</h3>
-                <p>Secure authenticated content portal directory facilitating structured resource handshakes.</p>
-                <div class="project-tags">
-                    <span>Security</span>
-                    <span>Auth Gateway</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="spotifyclone.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>Spotify Playlist</h3>
-                <p>A sleek, minimal audio-streaming dashboard player interface tracking dynamic playlists.</p>
-                <div class="project-tags">
-                    <span>HTML5</span>
-                    <span>CSS Grid</span>
-                    <span>JavaScript</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="shoes.html" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>Nike Sneaker Website</h3>
-                <p>High-end transactional front-end concept store optimized for fluid catalog browsing.</p>
-                <div class="project-tags">
-                    <span>Responsive</span>
-                    <span>Aesthetics</span>
-                </div>
-            </div>
-
-            <!-- <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="https://itsgreywood.com/" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>Website for local company</h3>
-                <p>A simple landing page for my client.</p>
-                <div class="project-tags">
-                    <span>HTML5</span>
-                    <span>CSS Modules</span>
-                </div>
-            </div> -->
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fa-regular fa-folder project-icon"></i>
-                    <div class="project-links">
-                        <a href="#" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                        <a href="" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <h3>MORE TO COME</h3>
-                <p>Next project processing...</p>
-                <div class="project-tags">
-                    <span>Next.js</span>
-                    <span>Tailwind</span>
+                <div class="svc">
+                    <span class="ico ico-lg"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+                    <h3>Freelancing Services</h3>
+                    <p>Engineering customized functional software and minimalist logic blocks.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="research" class="container">
-        <div class="section-title">
-            <h2>Research & Articles</h2>
-        </div>
-        <div class="research-grid">
-
-
-             <article class="research-card">
-                <div class="research-meta">
-                    <span class="research-date">November 2026</span>
-                    <span class="research-category">Cybersecurity</span>
-                </div>
-                <h3>PHP2Shell: Understanding the Latest PHP Vulnerability and Its Exploitation</h3>
-                <p>This article explores what PHP2Shell is, how the vulnerability works, the methodology used to identify vulnerable systems, 
-                    its exploitation process, and the potential consequences of a successful attack.</p>
-                <div class="research-footer">
-                    <a href="articles/php2shell.html" class="read-link">Read Publication<i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </article>
-
-
-            <article class="research-card">
-                <div class="research-meta">
-                    <span class="research-date">October 2026</span>
-                    <span class="research-category">Cybersecurity</span>
-                </div>
-                <h3>Analysis of Modern Web Vulnerabilities & Sandbox Environments</h3>
-                <p>A study exploring isolated systems, looking at mitigation strategies against 
-                    complex surface-level penetration techniques inside cross-origin structures.</p>
-                <div class="research-footer">
-                    <a href="articles/sandbox.html" class="read-link">Read Publication<i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </article>
-
-
-
-            <article class="research-card">
-                <div class="research-meta">
-                    <span class="research-date">June 2026</span>
-                    <span class="research-category">Cybersecurity Tool</span>
-                </div>
-                <h3>Advanced Port Scanner</h3>
-                <p>Developed a cybersecurity tool that helps analyze targets efficiently beyond traditional basic port scanners to determine strategic vulnerability testing patterns.</p>
-                <div class="research-footer">
-                    <a href="articles/portscanner.html" class="read-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </article>
-
-
-
-
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+        <div class="wrap">
+            <h2 class="decrypt">Where I've Worked</h2>
+            <ol class="log">
+                <li class="log-entry">
+                    <p class="log-date">February 2025 – January 2026</p>
+                    <div>
+                        <h3>Junior software developer <span class="org">@ Phoenix IT Solutions</span></h3>
+                        <ul class="marks">
+                            <li>Mainly on-call and part-time job.</li>
+                            <li>Architected core dashboard infrastructure, and assisted senior engineers.</li>
+                            <li>Designed software and did front-end work.</li>
+                            <li>Maintained Client Websites.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="log-entry">
+                    <p class="log-date"><span class="live"><span class="live-dot" aria-hidden="true"></span>Ongoing</span></p>
+                    <div>
+                        <h3>Independent Engineer <span class="org">Freelance Contract</span></h3>
+                        <ul class="marks">
+                            <li>Building customized e-commerce microservices for small to medium enterprises.</li>
+                            <li>Assisting local clients with minimalistic software.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <section id="contact" class="container">
-        <div class="contact-box">
-            <h2>Contact Me</h2>
-            <h5>Email: bhuwansangroula588@gmail.com</h5>            
-            <form action="#">
-                <div class="input-group">
-                    <input type="text" placeholder="Name" required>
-                    <input type="email" placeholder="Email" required>
+    <!-- PROJECTS -->
+    <section id="projects" class="section section--sky">
+        <div class="wrap">
+            <h2 class="decrypt">Selected Creations</h2>
+            <div class="projects">
+
+                    <article class="card card--featured">
+                        <div class="card-head">
+                            <h3>Mero Kotha Web App</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Mero Kotha on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="https://mero-kotha.vercel.app/" aria-label="Open Mero Kotha"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>My biggest project of all time. A simple web app which helps to find rooms or any empty space for rent where users can add and view listings for free.</p>
+                        <ul class="tags"><li>MongoDB</li><li>React.js</li><li>Node.js</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Employee Ledger App</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Employee Ledger on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="index2.html" aria-label="Open Employee Ledger"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>A Simple web app which tracks down the employee record in an organization. Runs locally using a local database setup.</p>
+                        <ul class="tags"><li>SQLite Database</li><li>JavaScript</li><li>Clean Design</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Online Student Portal</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Online Student Portal on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="sidebar.html" aria-label="Open Online Student Portal"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>Academic resource navigation matrix built to simplify workflow access and tracking.</p>
+                        <ul class="tags"><li>UI Design</li><li>Components</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Hospital Appointment Booking</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Hospital Appointment Booking on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="hospital.html" aria-label="Open Hospital Appointment Booking"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>A simple, reliable management scheduling portal logic mapping secure patient registration logs.</p>
+                        <ul class="tags"><li>Ecosystem</li><li>Forms</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>NotesSharing Platform</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="NotesSharing Platform on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="login.html" aria-label="Open NotesSharing Platform"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>Secure authenticated content portal directory facilitating structured resource handshakes.</p>
+                        <ul class="tags"><li>Security</li><li>Auth Gateway</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Spotify Playlist</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Spotify Playlist on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="spotifyclone.html" aria-label="Open Spotify Playlist"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>A sleek, minimal audio-streaming dashboard player interface tracking dynamic playlists.</p>
+                        <ul class="tags"><li>HTML5</li><li>CSS Grid</li><li>JavaScript</li></ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Nike Sneaker Website</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="Nike Sneaker Website on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="shoes.html" aria-label="Open Nike Sneaker Website"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>High-end transactional front-end concept store optimized for fluid catalog browsing.</p>
+                        <ul class="tags"><li>Responsive</li><li>Aesthetics</li></ul>
+                    </article>
+
+                    <!-- <article class="card">
+                        <div class="card-head">
+                            <h3>Website for local company</h3>
+                            <div class="card-links">
+                                <a href="#" aria-label="GitHub Repository"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="https://itsgreywood.com/" aria-label="Project Link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <p>A simple landing page for my client.</p>
+                        <ul class="tags"><li>HTML5</li><li>CSS Modules</li></ul>
+                    </article> -->
+
+                    <article class="card card--future">
+                        <div class="card-head">
+                            <h3>MORE TO COME</h3>
+                        </div>
+                        <p>Next project processing...</p>
+                        <ul class="tags"><li>Next.js</li><li>Tailwind</li></ul>
+                    </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH: each article gets a stamp -->
+    <section id="research" class="section">
+        <div class="wrap">
+            <h2 class="decrypt">Research &amp; Articles</h2>
+            <div class="docs">
+                <article class="doc" style="--i:0">
+                    <div class="doc-top">
+                        <span class="doc-date">November 2026</span>
+                        <span class="stamp">Cybersecurity</span>
+                    </div>
+                    <h3>PHP2Shell: Understanding the Latest PHP Vulnerability and Its Exploitation</h3>
+                    <p>This article explores what PHP2Shell is, how the vulnerability works, the methodology used to identify vulnerable systems, its exploitation process, and the potential consequences of a successful attack.</p>
+                    <a href="articles/php2shell.html" class="read-link">Read Publication</a>
+                </article>
+
+                <article class="doc" style="--i:1">
+                    <div class="doc-top">
+                        <span class="doc-date">October 2026</span>
+                        <span class="stamp">Cybersecurity</span>
+                    </div>
+                    <h3>Analysis of Modern Web Vulnerabilities &amp; Sandbox Environments</h3>
+                    <p>A study exploring isolated systems, looking at mitigation strategies against complex surface-level penetration techniques inside cross-origin structures.</p>
+                    <a href="articles/sandbox.html" class="read-link">Read Publication</a>
+                </article>
+
+                <article class="doc" style="--i:2">
+                    <div class="doc-top">
+                        <span class="doc-date">June 2026</span>
+                        <span class="stamp">Cybersecurity Tool</span>
+                    </div>
+                    <h3>Advanced Port Scanner</h3>
+                    <p>Developed a cybersecurity tool that helps analyze targets efficiently beyond traditional basic port scanners to determine strategic vulnerability testing patterns.</p>
+                    <a href="articles/portscanner.html" class="read-link">Read Article</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section--navy on-navy">
+        <div class="wrap">
+            <h2 class="decrypt">Contact Me</h2>
+            <p class="contact-label">Email</p>
+            <p class="contact-email"><a href="mailto:bhuwansangroula588@gmail.com" data-hover-decrypt>bhuwansangroula588@gmail.com</a></p>
+
+            <form class="contact-form" action="#">
+                <div class="field-row">
+                    <label class="field">
+                        <span>Name</span>
+                        <input type="text" name="name" placeholder="Name" autocomplete="name" required>
+                    </label>
+                    <label class="field">
+                        <span>Email</span>
+                        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+                    </label>
                 </div>
-                <textarea rows="6" placeholder="Please contact me through email. My logs overflowed with spam entries previously." required></textarea>
-                <button type="submit" class="btn btn-primary">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                <label class="field">
+                    <span>Message</span>
+                    <textarea name="message" rows="6" placeholder="Please contact me through email. My logs overflowed with spam entries previously." required></textarea>
+                </label>
+                <button type="submit" class="btn btn-sky">Send Message</button>
             </form>
         </div>
     </section>
 
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 dev.bhuwan. All rights reserved. Precision Built.</p>
-            <div class="social-tray">
-                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.instagram.com/_bhuone__/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <p>&copy; 2026 dev.bhuwan. All rights reserved. Precision Built.</p>
+        <div class="social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/_bhuone__/" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
         </div>
-    </footer>
+    </div>
+</footer>
 
-    <script>
-        const menu = document.getElementById("nav-menu");
-        function openMenu() { menu.style.right = "0"; }
-        function closeMenu() { menu.style.right = "-280px"; }
+<script>
+(function () {
+    const root = document.documentElement;
+    const motionOK = root.classList.contains("motion");
+    const canHover = window.matchMedia("(hover: hover)").matches;
 
-        function switchTab(evt, tabId) {
-            const panels = document.querySelectorAll('.tab-panel');
-            const buttons = document.querySelectorAll('.tab-btn');
-            panels.forEach(p => p.classList.remove('active'));
-            buttons.forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
+    /* ---------- Decrypt effect: letters scramble, then lock into place ---------- */
+    const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+=?<>/";
+    const randGlyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
-        // Dark/Light Theme Switch Engine
-        const themeToggleBtn = document.getElementById("theme-toggle");
-        const themeIcon = document.getElementById("theme-icon");
+    function prepare(el) {
+        if (el._chars) return el._chars;
+        el._html = el.innerHTML;
+        el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+        const inner = document.createElement("span");
+        inner.setAttribute("aria-hidden", "true");
+        while (el.firstChild) inner.appendChild(el.firstChild);
+        el.appendChild(inner);
 
-        const currentTheme = localStorage.getItem("theme") || 
-            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        (function walk(node) {
+            [...node.childNodes].forEach((n) => {
+                if (n.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    n.textContent.split(/(\s+)/).forEach((part) => {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                        const word = document.createElement("span");
+                        word.className = "dw";
+                        [...part].forEach((ch) => {
+                            const c = document.createElement("span");
+                            c.className = "dc";
+                            c.textContent = ch;
+                            c.dataset.ch = ch;
+                            word.appendChild(c);
+                        });
+                        frag.appendChild(word);
+                    });
+                    n.replaceWith(frag);
+                } else if (n.nodeType === 1 && n.tagName !== "BR") {
+                    walk(n);
+                }
+            });
+        })(inner);
 
-        document.documentElement.setAttribute("data-theme", currentTheme);
-        updateToggleIcon(currentTheme);
+        el._chars = [...inner.querySelectorAll(".dc")];
+        // lock each letter's width so scrambled glyphs never push the text around
+        const widths = el._chars.map((c) => c.getBoundingClientRect().width);
+        el._chars.forEach((c, i) => { c.style.width = widths[i] + "px"; });
+        return el._chars;
+    }
 
-        themeToggleBtn.addEventListener("click", () => {
-            let scheme = document.documentElement.getAttribute("data-theme");
-            let targetScheme = scheme === "dark" ? "light" : "dark";
-            
-            document.documentElement.setAttribute("data-theme", targetScheme);
-            localStorage.setItem("theme", targetScheme);
-            updateToggleIcon(targetScheme);
-        });
+    function garble(el) {
+        prepare(el).forEach((c) => { c.textContent = randGlyph(); });
+        el.classList.add("is-garbled");
+    }
 
-        function updateToggleIcon(theme) {
-            if (theme === "dark") {
-                themeIcon.className = "fas fa-sun";
-            } else {
-                themeIcon.className = "fas fa-moon";
+    function restore(el) {
+        if (el._html == null) return;
+        el.innerHTML = el._html;
+        el.removeAttribute("aria-label");
+        el._chars = null;
+        el._html = null;
+        el.classList.remove("is-garbled", "is-running");
+    }
+
+    // duration = ms until the whole text is readable.
+    // randomOrder: letters lock in at random spots, so the real words slowly appear everywhere at once.
+    function decrypt(el, duration, randomOrder) {
+        if (el.classList.contains("is-running")) return;
+        const chars = prepare(el);
+        el.classList.add("is-running");
+        const n = chars.length;
+        const order = chars.map((_, i) => i);
+        if (randomOrder) {
+            for (let i = n - 1; i > 0; i--) {
+                const j = (Math.random() * (i + 1)) | 0;
+                [order[i], order[j]] = [order[j], order[i]];
             }
         }
-    </script>
+        const lockAt = new Array(n);
+        order.forEach((charIndex, k) => { lockAt[charIndex] = 120 + (duration - 120) * ((k + 1) / n); });
+        const tick = duration > 2000 ? 80 : 45; // slower flicker for the long version
+        const start = performance.now();
+        let last = 0;
+        function frame(now) {
+            if (now - last >= tick) {
+                last = now;
+                const elapsed = now - start;
+                let remaining = 0;
+                chars.forEach((c, i) => {
+                    if (elapsed >= lockAt[i]) {
+                        if (c.textContent !== c.dataset.ch) c.textContent = c.dataset.ch;
+                    } else {
+                        remaining++;
+                        c.textContent = randGlyph();
+                    }
+                });
+                if (!remaining) { restore(el); return; }
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+
+    if (motionOK) {
+        fontsReady.then(() => {
+            // headline decrypts right away, over about 4.5 seconds
+            document.querySelectorAll(".decrypt-now").forEach((el) => { garble(el); root.classList.add("ready"); decrypt(el, 4500, true); });
+
+            // section headings stay scrambled until you scroll to them
+            const heads = document.querySelectorAll(".decrypt:not(.decrypt-now)");
+            if ("IntersectionObserver" in window) {
+                heads.forEach(garble);
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) { decrypt(entry.target, 700); io.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.6 });
+                heads.forEach((h) => io.observe(h));
+            }
+
+            // links scramble briefly on hover
+            if (canHover) {
+                document.querySelectorAll("[data-hover-decrypt]").forEach((el) => {
+                    el.addEventListener("mouseenter", () => decrypt(el, 380));
+                });
+            }
+        });
+    } else {
+        root.classList.add("ready");
+    }
+
+    /* ---------- Badge sways toward the mouse ---------- */
+    const hero = document.getElementById("hero");
+    const rig = document.querySelector(".badge-rig");
+    if (motionOK && canHover) {
+        hero.addEventListener("pointermove", (e) => {
+            const x = e.clientX / innerWidth - 0.5;
+            rig.style.setProperty("--sway", (x * 9).toFixed(2) + "deg");
+        });
+        hero.addEventListener("pointerleave", () => rig.style.setProperty("--sway", "0deg"));
+    }
+
+    /* ---------- Stamps slam onto the research cards ---------- */
+    const docs = document.querySelector(".docs");
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) { docs.classList.add("is-in"); io.disconnect(); }
+        }, { threshold: 0.35 });
+        io.observe(docs);
+    } else {
+        docs.classList.add("is-in");
+    }
+
+    /* ---------- Mobile menu ---------- */
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navList = document.getElementById("nav-menu");
+    function setMenu(open) {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.textContent = open ? "Close" : "Menu";
+        navList.classList.toggle("is-open", open);
+    }
+    menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+    navList.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navList.classList.contains("is-open")) { setMenu(false); menuToggle.focus(); }
+    });
+
+    /* ---------- Highlight the nav link for the section on screen ---------- */
+    const navLinks = [...navList.querySelectorAll("a")];
+    if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((a) => {
+                    if (a.getAttribute("href") === "#" + entry.target.id) a.setAttribute("aria-current", "true");
+                    else a.removeAttribute("aria-current");
+                });
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+    }
+})();
+</script>
 </body>
 </html>
