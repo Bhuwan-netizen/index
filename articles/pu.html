@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Review - Purbanchal University Examination Portal</title>
+
+    <style>
+        :root {
+            --bg-main: #0a0a0f;
+            --bg-surface: #12121a;
+            --bg-card: #161622;
+            --accent: #00ffcc;
+            --accent-glow: rgba(0, 255, 204, 0.3);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-dark: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 18px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        main {
+            max-width: 60rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 3.5rem)
+                     clamp(1rem, 4vw, 2rem);
+            display: grid;
+            gap: 2rem;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--accent);
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            line-height: 1.15;
+        }
+
+        .intro {
+            margin: 0.75rem 0 0;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .research-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 4vw, 2.25rem);
+        }
+
+        .research-card h2 {
+            margin: 0 0 1rem;
+            color: var(--accent);
+            font-size: clamp(1.4rem, 3vw, 1.75rem);
+            line-height: 1.25;
+        }
+
+        .research-card h3 {
+            margin: 2rem 0 0.75rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .research-card p,
+        .research-card li {
+            max-width: 68ch;
+        }
+
+        .research-card p {
+            margin: 0 0 1rem;
+        }
+
+        .research-card ul {
+            margin: 0 0 1rem;
+            padding-left: 1.25rem;
+        }
+
+        .research-card li {
+            margin-bottom: 0.6rem;
+        }
+
+        .research-card li::marker {
+            color: var(--accent);
+        }
+
+        .summary {
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background: var(--bg-card);
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .severity {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            margin-bottom: 0.75rem;
+        }
+
+        .critical {
+            color: #ff5c5c;
+            background: rgba(255, 92, 92, 0.12);
+            border: 1px solid rgba(255, 92, 92, 0.3);
+        }
+
+        .high {
+            color: #ffad66;
+            background: rgba(255, 173, 102, 0.12);
+            border: 1px solid rgba(255, 173, 102, 0.3);
+        }
+
+        .medium {
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.12);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .low {
+            color: #00ffcc;
+            background: rgba(0, 255, 204, 0.08);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+        }
+
+        .finding {
+            border-left: 2px solid var(--accent);
+            padding-left: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .finding h3 {
+            margin-top: 0;
+        }
+
+        .recommendation {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .recommendation strong {
+            color: var(--accent);
+        }
+
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .risk-table th,
+        .risk-table td {
+            padding: 0.85rem 0.6rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .risk-table th {
+            color: var(--accent);
+        }
+
+        .risk-table td:last-child {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .priority-list li {
+            margin-bottom: 1rem;
+        }
+
+        .priority-list strong {
+            color: var(--accent);
+        }
+
+        .notice {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-left: 2px solid var(--text-dark);
+            padding-left: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            padding: 2rem 1rem;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                font-size: 16px;
+            }
+
+            .risk-table {
+                font-size: 0.78rem;
+            }
+
+            .risk-table th,
+            .risk-table td {
+                padding: 0.65rem 0.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <!-- Article Header -->
+    <header>
+        <h1>Security Review: Purbanchal University Examination Portal</h1>
+
+        <p class="intro">
+            An external security assessment of the Purbanchal University
+            examination portal, identifying critical information disclosure
+            vulnerabilities, outdated software components and security
+            misconfigurations.
+        </p>
+
+        <div class="meta">
+            <p><strong>Target:</strong> www.puexam.edu.np</p>
+            <p><strong>Assessment Date:</strong> 27 December 2026</p>
+            <p><strong>Assessment Type:</strong> External / Unauthenticated</p>
+            <p><strong>Scope:</strong> Public-facing web application</p>
+        </div>
+    </header>
+
+
+    <!-- Executive Summary -->
+    <article class="research-card">
+
+        <h2>1. Executive Summary</h2>
+
+        <p>
+            Hello Cyber Geeks. This security review focuses on the external
+            security posture of the Purbanchal University examination portal
+            (www.puexam.edu.np). The assessment was conducted from an
+            unauthenticated external perspective to identify publicly
+            accessible resources, outdated technologies and potential
+            security weaknesses.
+        </p>
+
+        <p>
+            The assessment identified several security concerns, including
+            an exposed database backup, a publicly accessible phpinfo()
+            page and an outdated software stack consisting of PHP 5.5.21,
+            Apache 2.4.6 and OpenSSL 1.0.2k.
+        </p>
+
+        <p>
+            These issues are particularly concerning because an exposed
+            database backup may contain sensitive information, while
+            phpinfo() can disclose internal server configuration details.
+            The combination of these issues with additional security
+            misconfigurations increases the portal's external attack surface.
+        </p>
+
+        <p class="summary">
+            Overall Risk Assessment: HIGH
+        </p>
+
+        <p>
+            The most urgent recommendation is to remove the publicly
+            accessible database backup and phpinfo() page immediately,
+            investigate potential exposure and begin planning an upgrade
+            to supported software versions.
+        </p>
+
+    </article>
+
+
+    <!-- Risk Overview -->
+    <article class="research-card">
+
+        <h2>2. Identified Security Findings</h2>
+
+        <p>
+            The assessment identified 12 security findings across
+            information disclosure, outdated software, server
+            configuration and browser-side security controls.
+        </p>
+
+        <table class="risk-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Security Finding</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Exposed Database Backup</td>
+                    <td style="color:#ff5c5c">CRITICAL</td>
+                </tr>
+
+                <tr>
+                    <td>02</td>
+                    <td>Exposed phpinfo() Page</td>
+                    <td style="color:#ffad66">HIGH</td>
+                </tr>
+
+                <tr>
+                    <td>03</td>
+                    <td>End-of-Life PHP 5.5.21</td>
+                    <td style="color:#ffad66">HIGH</td>
+                </tr>
+
+                <tr>
+                    <td>04</td>
+                    <td>Outdated Apache and OpenSSL</td>
+                    <td style="color:#ffad66">HIGH</td>
+                </tr>
+
+                <tr>
+                    <td>05</td>
+                    <td>Exposed Admin Login Panel</td>
+                    <td style="color:#ffd166">MEDIUM</td>
+                </tr>
+
+                <tr>
+                    <td>06</td>
+                    <td>Directory Indexing Enabled</td>
+                    <td style="color:#ffd166">MEDIUM</td>
+                </tr>
+
+                <tr>
+                    <td>07</td>
+                    <td>MultiViews Enabled</td>
+                    <td style="color:#ffd166">MEDIUM</td>
+                </tr>
+
+                <tr>
+                    <td>08</td>
+                    <td>HTTP TRACE Enabled</td>
+                    <td style="color:#ffd166">MEDIUM</td>
+                </tr>
+
+                <tr>
+                    <td>09</td>
+                    <td>Missing Security Headers</td>
+                    <td style="color:#00ffcc">LOW</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>Insecure Session Cookie</td>
+                    <td style="color:#00ffcc">LOW</td>
+                </tr>
+
+                <tr>
+                    <td>11</td>
+                    <td>X-Powered-By Disclosure</td>
+                    <td style="color:#00ffcc">LOW</td>
+                </tr>
+
+                <tr>
+                    <td>12</td>
+                    <td>TLS Certificate Hostname Mismatch</td>
+                    <td style="color:#00ffcc">LOW</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </article>
+
+
+    <!-- Critical Finding -->
+    <article class="research-card">
+
+        <h2>3. Detailed Vulnerability Analysis</h2>
+
+        <div class="finding">
+
+            <span class="severity critical">CRITICAL</span>
+
+            <h3>3.1 Exposed Database Backup</h3>
+
+            <p>
+                One of the most serious findings is the presence of a
+                publicly accessible SQL database backup within the
+                website's web root.
+            </p>
+
+            <p>
+                Database backups commonly contain the complete database
+                structure and stored records. In the context of a university
+                examination portal, this information could potentially
+                include student accounts, password hashes, personal
+                information and other sensitive academic records.
+            </p>
+
+            <p>
+                If the backup is accessible without authentication,
+                an external visitor may be able to retrieve it directly
+                through an HTTP request.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Immediately remove the backup from the public web root.</li>
+                    <li>Store database backups outside the web-accessible directory.</li>
+                    <li>Implement strict access controls for backup storage.</li>
+                    <li>Review server access logs to determine whether the file was accessed.</li>
+                    <li>Rotate potentially exposed database credentials.</li>
+                    <li>Consider forced password resets if user password hashes may have been exposed.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity high">HIGH</span>
+
+            <h3>3.2 Exposed phpinfo() Page</h3>
+
+            <p>
+                The assessment identified a publicly accessible PHP
+                information page generated through the phpinfo()
+                function.
+            </p>
+
+            <p>
+                This function displays detailed information about the
+                PHP environment, including installed extensions,
+                configuration settings, filesystem paths, server
+                variables and environment information.
+            </p>
+
+            <p>
+                Depending on the server configuration, this information
+                may reveal sensitive operational details and provide
+                attackers with valuable insight into the underlying
+                infrastructure.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Immediately remove the phpinfo() file from production.</li>
+                    <li>Review the exposure period and associated access logs.</li>
+                    <li>Avoid exposing diagnostic information publicly.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity high">HIGH</span>
+
+            <h3>3.3 End-of-Life PHP 5.5.21</h3>
+
+            <p>
+                The server reportedly identifies PHP version 5.5.21
+                through its HTTP response headers.
+            </p>
+
+            <p>
+                PHP 5.5 reached its end-of-life in 2016. Consequently,
+                the upstream PHP project no longer provides security
+                updates for this release.
+            </p>
+
+            <p>
+                Running unsupported software increases the possibility
+                of exposure to publicly documented vulnerabilities
+                and compatibility issues with modern security controls.
+            </p>
+
+            <p>
+                <strong>Evidence:</strong>
+                <code>X-Powered-By: PHP/5.5.21</code>
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Migrate to a currently supported PHP release.</li>
+                    <li>Test application compatibility in a staging environment.</li>
+                    <li>Update outdated dependencies and frameworks.</li>
+                    <li>Apply security patches and establish a regular update process.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity high">HIGH</span>
+
+            <h3>3.4 Outdated Apache 2.4.6 and OpenSSL 1.0.2k</h3>
+
+            <p>
+                The HTTP server response reportedly discloses the
+                following software stack:
+            </p>
+
+            <p>
+                <code>
+                    Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips
+                    PHP/5.5.21
+                </code>
+            </p>
+
+            <p>
+                Apache 2.4.6 and OpenSSL 1.0.2k belong to an older
+                software generation and are no longer suitable as
+                a maintained production stack without appropriate
+                vendor support and security updates.
+            </p>
+
+            <p>
+                The underlying CentOS operating system generation
+                should also be reviewed because operating-system
+                support status directly affects the availability
+                of security patches.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Upgrade to a currently supported operating system.</li>
+                    <li>Install supported Apache and OpenSSL versions.</li>
+                    <li>Review exact package builds and vendor security backports.</li>
+                    <li>Validate application compatibility before deployment.</li>
+                    <li>Verify individual CVE applicability before reporting specific exploitability.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity medium">MEDIUM</span>
+
+            <h3>3.5 Exposed Admin Login Panel</h3>
+
+            <p>
+                The assessment identified an internet-accessible
+                administrative login interface associated with
+                the CodeIgniter application framework.
+            </p>
+
+            <p>
+                Exposing administrative authentication endpoints
+                increases the potential for password guessing,
+                credential stuffing and unauthorized login attempts.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Restrict administrative access using an IP allowlist or VPN.</li>
+                    <li>Enforce strong and unique administrator credentials.</li>
+                    <li>Implement multi-factor authentication.</li>
+                    <li>Configure login rate limiting and account protection.</li>
+                    <li>Monitor suspicious authentication activity.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity medium">MEDIUM</span>
+
+            <h3>3.6 Directory Indexing Enabled</h3>
+
+            <p>
+                Directory indexing allows web servers to display
+                file and directory listings when a directory
+                does not contain a default index document.
+            </p>
+
+            <p>
+                This behavior may reveal filenames, application
+                resources, backup files and other information
+                that was not intended to be publicly discoverable.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Disable directory indexing in Apache.</li>
+                    <li>Use the configuration directive <code>Options -Indexes</code>.</li>
+                    <li>Review publicly accessible directories for sensitive files.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity medium">MEDIUM</span>
+
+            <h3>3.7 Apache mod_negotiation MultiViews Enabled</h3>
+
+            <p>
+                Apache MultiViews functionality allows the server
+                to perform content negotiation and resolve resource
+                requests against available filenames.
+            </p>
+
+            <p>
+                When enabled unnecessarily, this behavior may
+                assist resource enumeration and the discovery
+                of files that are not directly linked within
+                the application.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Disable MultiViews if the application does not require it.</li>
+                    <li>Use <code>Options -MultiViews</code> in the appropriate Apache configuration.</li>
+                    <li>Test application routing after applying the change.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity medium">MEDIUM</span>
+
+            <h3>3.8 HTTP TRACE Method Enabled</h3>
+
+            <p>
+                The HTTP TRACE method was reportedly found to be
+                enabled on the web server.
+            </p>
+
+            <p>
+                TRACE is intended for diagnostic purposes. However,
+                enabling it unnecessarily can increase information
+                disclosure risks in certain configurations.
+                Cross-Site Tracing has historically been associated
+                with scenarios involving other browser-side weaknesses.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Disable the TRACE method in Apache.</li>
+                    <li>Apply <code>TraceEnable off</code> in the server configuration.</li>
+                    <li>Verify that TRACE requests are rejected after remediation.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity low">LOW</span>
+
+            <h3>3.9 Missing Security Headers</h3>
+
+            <p>
+                Several important browser security headers were
+                reportedly missing from the server responses.
+            </p>
+
+            <p>
+                The identified missing headers include:
+            </p>
+
+            <ul>
+                <li><code>Strict-Transport-Security</code></li>
+                <li><code>X-Frame-Options</code></li>
+                <li><code>X-Content-Type-Options</code></li>
+            </ul>
+
+            <p>
+                Without these protections, the application may
+                have reduced resistance to certain browser-based
+                attacks, including clickjacking, protocol downgrade
+                and MIME-sniffing issues.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Configure HSTS after confirming HTTPS coverage and deployment.</li>
+                    <li>Set <code>X-Frame-Options: DENY</code> where appropriate.</li>
+                    <li>Alternatively, implement CSP frame-ancestors.</li>
+                    <li>Set <code>X-Content-Type-Options: nosniff</code>.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity low">LOW</span>
+
+            <h3>3.10 Insecure ci_session Cookie Configuration</h3>
+
+            <p>
+                The application reportedly uses a CodeIgniter
+                session cookie named <code>ci_session</code>
+                without the Secure and HttpOnly attributes.
+            </p>
+
+            <p>
+                The absence of these attributes can increase
+                session exposure. Without Secure, a cookie may
+                be transmitted over an unencrypted HTTP connection.
+                Without HttpOnly, client-side scripts may be able
+                to access it.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Enable the Secure cookie attribute.</li>
+                    <li>Enable the HttpOnly cookie attribute.</li>
+                    <li>Configure an appropriate SameSite policy.</li>
+                    <li>Enforce HTTPS throughout the application.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity low">LOW</span>
+
+            <h3>3.11 X-Powered-By Information Disclosure</h3>
+
+            <p>
+                The application reportedly exposes its PHP version
+                through the HTTP response header:
+            </p>
+
+            <p>
+                <code>X-Powered-By: PHP/5.5.21</code>
+            </p>
+
+            <p>
+                Although this header does not directly create
+                a vulnerability, it provides unnecessary
+                technology information to external visitors
+                and can help identify outdated components.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Set <code>expose_php = Off</code> in PHP configuration.</li>
+                    <li>Suppress unnecessary technology-identifying headers.</li>
+                    <li>Review web server banner configuration.</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="finding">
+
+            <span class="severity low">LOW</span>
+
+            <h3>3.12 TLS Certificate Hostname Mismatch</h3>
+
+            <p>
+                The TLS certificate was reportedly issued for
+                <code>puexam.edu.np</code>, while the website is
+                accessed through <code>www.puexam.edu.np</code>.
+            </p>
+
+            <p>
+                If the certificate does not include the www hostname
+                in its Subject Alternative Name (SAN) entries,
+                visitors may encounter browser certificate
+                hostname mismatch warnings.
+            </p>
+
+            <div class="recommendation">
+                <strong>Recommended Remediation:</strong>
+
+                <ul>
+                    <li>Issue a certificate covering both hostnames.</li>
+                    <li>Include both names in the certificate SAN field.</li>
+                    <li>Alternatively, redirect users to a hostname covered by the certificate.</li>
+                    <li>Verify the certificate chain and hostname after installation.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- Remediation -->
+    <article class="research-card">
+
+        <h2>4. Recommended Remediation Strategy</h2>
+
+        <p>
+            Addressing all identified findings requires a combination
+            of immediate corrective actions, server hardening and
+            long-term infrastructure modernization.
+        </p>
+
+        <h3>Immediate Actions</h3>
+
+        <ul class="priority-list">
+            <li>
+                <strong>Remove exposed database backup:</strong>
+                Immediately remove the publicly accessible SQL backup
+                and investigate potential unauthorized access.
+            </li>
+
+            <li>
+                <strong>Remove phpinfo():</strong>
+                Delete the publicly accessible diagnostic page.
+            </li>
+
+            <li>
+                <strong>Protect credentials:</strong>
+                Rotate potentially exposed database credentials and
+                evaluate whether user password resets are necessary.
+            </li>
+        </ul>
+
+        <h3>Short-Term Actions</h3>
+
+        <ul class="priority-list">
+            <li>
+                Disable directory indexing and MultiViews.
+            </li>
+
+            <li>
+                Disable the HTTP TRACE method.
+            </li>
+
+            <li>
+                Secure session cookies and configure security headers.
+            </li>
+
+            <li>
+                Restrict administrative access and implement MFA.
+            </li>
+
+            <li>
+                Review server logs and monitor suspicious activity.
+            </li>
+        </ul>
+
+        <h3>Long-Term Improvements</h3>
+
+        <ul class="priority-list">
+            <li>
+                Migrate to supported PHP, Apache and OpenSSL versions.
+            </li>
+
+            <li>
+                Upgrade the underlying operating system.
+            </li>
+
+            <li>
+                Review application dependencies and framework compatibility.
+            </li>
+
+            <li>
+                Establish regular vulnerability assessments and patch management.
+            </li>
+
+            <li>
+                Implement continuous security monitoring and secure backup practices.
+            </li>
+        </ul>
+
+    </article>
+
+
+    <!-- Scope and Methodology -->
+    <article class="research-card">
+
+        <h2>5. Assessment Methodology and Scope</h2>
+
+        <p>
+            This review was conducted from an external,
+            unauthenticated perspective against the public-facing
+            Purbanchal University examination portal.
+        </p>
+
+        <h3>Assessment Approach</h3>
+
+        <ul>
+            <li>External web server and technology fingerprinting.</li>
+            <li>Automated web server security scanning using Nikto.</li>
+            <li>Manual verification of the reported findings.</li>
+            <li>Review of publicly exposed resources and HTTP responses.</li>
+            <li>Identification of security misconfigurations and outdated components.</li>
+        </ul>
+
+        <h3>Testing Limitations</h3>
+
+        <ul>
+            <li>No destructive testing was performed.</li>
+            <li>No data was exfiltrated or altered.</li>
+            <li>No authenticated security testing was conducted.</li>
+            <li>No source-code review was performed.</li>
+            <li>No exploitation of identified vulnerabilities was attempted.</li>
+        </ul>
+
+        <p class="notice">
+            This assessment reflects the findings reported during
+            the external review. The exact exploitability of outdated
+            software components should be confirmed against installed
+            package builds and vendor patch histories. Findings have
+            not been independently retested during preparation of
+            this article.
+        </p>
+
+    </article>
+
+
+    <!-- Conclusion -->
+    <article class="research-card">
+
+        <h2>6. Conclusion</h2>
+
+        <p>
+            The external assessment identified multiple security
+            weaknesses within the Purbanchal University examination
+            portal. The most concerning issues are the publicly
+            accessible database backup and the exposed phpinfo()
+            page, both of which may disclose sensitive information
+            about the application's infrastructure and data.
+        </p>
+
+        <p>
+            The presence of outdated PHP, Apache and OpenSSL
+            components further increases the portal's security
+            exposure. Additional configuration weaknesses,
+            including directory indexing, insecure session
+            cookies and missing security headers, highlight
+            the need for a broader security-hardening process.
+        </p>
+
+        <p>
+            Immediate removal of exposed resources, investigation
+            of potential data exposure, credential protection
+            and migration to supported software should be the
+            primary priorities.
+        </p>
+
+        <p class="summary">
+            A secure examination portal requires more than
+            application-level protection. Regular maintenance,
+            secure infrastructure configuration and continuous
+            vulnerability management are essential to protecting
+            sensitive academic information.
+        </p>
+
+    </article>
+
+
+    <!-- Disclaimer -->
+    <article class="research-card">
+
+        <h2>7. Responsible Disclosure and Disclaimer</h2>
+
+        <p>
+            This report is intended for security awareness,
+            responsible disclosure and remediation purposes.
+            It documents findings from the stated external
+            assessment scope.
+        </p>
+
+        <p>
+            Any potentially sensitive information identified
+            during the assessment has not been reproduced
+            in this report. Such information should be handled
+            in accordance with the applicable disclosure
+            programme and authorization requirements.
+        </p>
+
+        <p class="notice">
+            All testing should be conducted only with proper
+            authorization from the system owner. The findings
+            and recommendations in this report should be
+            validated by the responsible infrastructure team
+            before remediation and risk acceptance decisions.
+        </p>
+
+    </article>
+
+</main>
+
+<footer>
+    Cybersecurity Research &amp; Security Assessment
+    <br>
+    Purbanchal University Examination Portal
+    <br>
+    Assessment Date: 27 December 2026
+</footer>
+
+</body>
+</html>
